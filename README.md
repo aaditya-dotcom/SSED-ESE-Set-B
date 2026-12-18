@@ -67,7 +67,7 @@ This repository contains the complete solution for the Set B exam: containerizat
 Set your registry username once (replace with your Docker Hub username):
 
 ```bash
-export DOCKERHUB_USER=<your-dockerhub-username>
+export DOCKERHUB_USER=adityeah19
 export BACKEND_IMAGE=docker.io/$DOCKERHUB_USER/food-ordering-backend:1.0.0
 export FRONTEND_IMAGE=docker.io/$DOCKERHUB_USER/food-ordering-frontend:1.0.0
 ```
@@ -95,8 +95,8 @@ docker push $FRONTEND_IMAGE
 ### 4. Update Kubernetes manifests with your images
 
 Edit the image fields in:
-- `k8s/05-backend.yaml`  -> `image: docker.io/<your-dockerhub-username>/food-ordering-backend:1.0.0`
-- `k8s/06-frontend.yaml` -> `image: docker.io/<your-dockerhub-username>/food-ordering-frontend:1.0.0`
+- `k8s/05-backend.yaml`  -> `image: docker.io/adityeah19/food-ordering-backend:1.0.0`
+- `k8s/06-frontend.yaml` -> `image: docker.io/adityeah19/food-ordering-frontend:1.0.0`
 
 (Or use `kubectl set image` after apply; updating the YAML is preferred for submission.)
 
@@ -213,7 +213,7 @@ Access:
 kubectl port-forward -n food-ordering svc/prometheus 9090:9090
 # open http://localhost:9090
 
-# Grafana UI (admin / admin)
+# Grafana UI (admin / admin (change immediately after first login))
 kubectl port-forward -n food-ordering svc/grafana 3000:3000
 # open http://localhost:3000
 ```
@@ -379,3 +379,17 @@ Completed tasks:
 - `k8s/07-ingress.yaml` routes `/`, `/api`, and `/actuator` to the appropriate services; NodePort (`30080`) is the fallback.
 - The Prometheus config uses Kubernetes endpoint service discovery scoped to the `food-ordering` namespace and keeps only the `backend:http` endpoint.
 - Replace `YOUR_DOCKERHUB_USERNAME` placeholders before applying manifests.
+
+
+## Verified deployment (Minikube)
+
+Images published to Docker Hub:
+
+- `docker.io/adityeah19/food-ordering-backend:1.0.0`
+- `docker.io/adityeah19/food-ordering-frontend:1.0.0`
+
+The app, Prometheus, and Grafana were deployed to the `food-ordering` namespace. A local access URL is available while the port-forward is running: frontend `http://localhost:18081`, Prometheus `http://localhost:19090`, and Grafana `http://localhost:13000`. For a clean local setup, use the README port-forward commands and the usual `8081`, `9090`, and `3000` ports.
+
+Verified: frontend menu response, demo order response, backend health probe, Spring Boot `/actuator/prometheus`, and Prometheus target status `UP`. Micrometer histogram buckets are enabled through `SPRING_APPLICATION_JSON` in the ConfigMap so the p95 query returns data. The alert rule was created in Grafana with a 1 minute evaluation interval, 2 minute pending period, and a minimum request-rate guard.
+
+Database credentials for the running local cluster were generated at deploy time and were not stored in this repository. The checked-in Secret remains a development template; replace its placeholder values before reproducing deployment.
