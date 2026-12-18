@@ -5,8 +5,8 @@
 ## Deployment Details
 - **Cluster:** Minikube (or Kind) — Kubernetes
 - **Namespace:** `food-ordering`
-- **Backend image:** `docker.io/aaditya-dotcom/food-ordering-backend:1.0.0`
-- **Frontend image:** `docker.io/aaditya-dotcom/food-ordering-frontend:1.0.0`
+- **Backend image:** `docker.io/adityeah19/food-ordering-backend:1.0.0`
+- **Frontend image:** `docker.io/adityeah19/food-ordering-frontend:1.0.0`
 - **Frontend Service:** NodePort (`80:30080`) + Ingress (`food-ordering.local`)
 - **Backend Service:** ClusterIP (`8080`)
 - **Database:** MySQL 8.0 (ClusterIP `3306`) with PVC `mysql-pvc` (1Gi)
@@ -22,7 +22,7 @@
 - Created multi-stage Dockerfiles for both services:
   - `backend/Dockerfile`: Maven build stage + Temurin 17 JRE runtime (non-root user).
   - `frontend/Dockerfile`: Node 20 build stage + Nginx Alpine runtime.
-- Built/tagged/pushed images to Docker Hub (`aaditya-dotcom/food-ordering-*`).
+- Built/tagged/pushed images to Docker Hub (`adityeah19/food-ordering-*`).
 - Created Kubernetes manifests in `k8s/`:
   - Namespace: `food-ordering`
   - Deployments: `frontend`, `backend`, `mysql`

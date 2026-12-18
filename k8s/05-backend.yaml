@@ -18,7 +18,7 @@ spec:
       containers:
         - name: backend
           # Replace with your pushed image, e.g. docker.io/<your-dockerhub-username>/food-ordering-backend:1.0.0
-          image: aaditya-dotcom/food-ordering-backend:1.0.0
+          image: adityeah19/food-ordering-backend:1.0.0
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080

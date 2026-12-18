@@ -18,7 +18,7 @@ spec:
       containers:
         - name: frontend
           # Replace with your pushed image, e.g. docker.io/<your-dockerhub-username>/food-ordering-frontend:1.0.0
-          image: aaditya-dotcom/food-ordering-frontend:1.0.0
+          image: adityeah19/food-ordering-frontend:1.0.0
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 80
