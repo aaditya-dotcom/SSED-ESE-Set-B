@@ -70,10 +70,15 @@ No series returned (no 5xx responses observed in the window)
 
 `Food Ordering API p95 latency > 1s` is `Normal`, health `ok`, with 1m evaluation interval. Condition is p95 > 1s for 2m and minimum request rate >0.01 req/s. The controlled alert test fired at a temporary threshold; the original 1s threshold was restored.
 
-## Screenshot evidence captured in this chat
+## Screenshot evidence
+
+Eight screenshots are stored in `evidence/screenshots/` and also included in the Moodle PDF appendix:
 
 - Frontend menu with successful demo order
 - Prometheus targets (backend and Prometheus both UP)
-- Request rate, p95 latency, and 5xx PromQL results
+- Request rate, p95 latency, and 5xx PromQL outputs
 - Grafana alert details and Normal status
 - Grafana dashboard with live request rate and p95 charts
+- Spring Boot `/actuator/prometheus` output
+
+The 5xx query returned no series because no 5xx responses were observed. The optional readiness panel requires kube-state-metrics, which was unavailable in this cluster.

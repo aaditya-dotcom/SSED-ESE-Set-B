@@ -310,7 +310,7 @@ A provisioning/export reference is provided in `grafana/latency-alert-rule.json`
 
 - Prometheus Targets page showing backend target UP
 - Prometheus graph/table for each of the 3 PromQL queries
-- Grafana dashboard with all 4 panels showing data
+- Grafana dashboard screenshot; request-rate and p95 show live data, the 5xx panel has no series when no errors occur, and optional readiness requires kube-state-metrics
 - Alert rule configuration page + alert state (Normal/Pending/Firing during demo)
 - Exported dashboard JSON (`grafana/food-ordering-dashboard.json`)
 
@@ -385,11 +385,15 @@ Completed tasks:
 
 Images published to Docker Hub:
 
-- `docker.io/adityeah19/food-ordering-backend:1.0.0`
-- `docker.io/adityeah19/food-ordering-frontend:1.0.0`
+- Backend: `docker.io/adityeah19/food-ordering-backend:1.0.0` ([Docker Hub](https://hub.docker.com/r/adityeah19/food-ordering-backend))
+- Frontend: `docker.io/adityeah19/food-ordering-frontend:1.0.0` ([Docker Hub](https://hub.docker.com/r/adityeah19/food-ordering-frontend))
 
 The app, Prometheus, and Grafana were deployed to the `food-ordering` namespace. A local access URL is available while the port-forward is running: frontend `http://localhost:18081`, Prometheus `http://localhost:19090`, and Grafana `http://localhost:13000`. For a clean local setup, use the README port-forward commands and the usual `8081`, `9090`, and `3000` ports.
 
 Verified: frontend menu response, demo order response, backend health probe, Spring Boot `/actuator/prometheus`, and Prometheus target status `UP`. Micrometer histogram buckets are enabled through `SPRING_APPLICATION_JSON` in the ConfigMap so the p95 query returns data. The alert rule was created in Grafana with a 1 minute evaluation interval, 2 minute pending period, and a minimum request-rate guard.
+
+## Screenshot evidence
+
+Eight captures are included in `evidence/screenshots/` and in the Moodle report PDF appendix, including the successful order, Kubernetes/Prometheus health evidence, all three PromQL outputs, Grafana dashboard and alert, and Spring Boot `/actuator/prometheus` output. The HTTP 5xx query returned no series because no 5xx responses were observed in the captured window. The optional backend readiness panel has no data because kube-state-metrics was unavailable in this cluster.
 
 Database credentials for the running local cluster were generated at deploy time and were not stored in this repository. The checked-in Secret remains a development template; replace its placeholder values before reproducing deployment.

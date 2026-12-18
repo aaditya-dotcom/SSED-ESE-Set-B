@@ -37,3 +37,4 @@
 - Command/API/query evidence: `evidence/verification.md`.
 - Dashboard and alert exports: `grafana/`.
 - Live application and Grafana dashboard: localhost:8081 and localhost:13000 while Minikube port-forwards are running.
+- Eight screenshot files are committed under `evidence/screenshots/`, including `/actuator/prometheus` output; all are embedded in the Moodle report PDF appendix.
