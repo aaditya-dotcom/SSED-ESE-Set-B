@@ -7,6 +7,9 @@
 - **Namespace:** `food-ordering`
 - **Backend image:** `docker.io/adityeah19/food-ordering-backend:1.0.0`
 - **Frontend image:** `docker.io/adityeah19/food-ordering-frontend:1.0.0`
+- **Backend image digest:** `sha256:3b92b833c62a37ab35da7d433e63d7d969edd54dab92e4efbed847f884f8a35b`
+- **Frontend image digest:** `sha256:3e9d2edba356020a9d128fba14c8bf1f76f83fb35a424579911f58f4263c3c6e`
+- **Docker Hub:** https://hub.docker.com/r/adityeah19/food-ordering-backend , https://hub.docker.com/r/adityeah19/food-ordering-frontend
 - **Frontend Service:** NodePort (`80:30080`) + Ingress (`food-ordering.local`)
 - **Backend Service:** ClusterIP (`8080`)
 - **Database:** MySQL 8.0 (ClusterIP `3306`) with PVC `mysql-pvc` (1Gi)
